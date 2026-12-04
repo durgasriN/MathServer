@@ -1,5 +1,5 @@
 # Ex.03 Design a Website for Server Side Processing
-## Date:
+## Date:20/11/26
 
 ## AIM:
 To create a web page to calculate Churn Rate using server-side scripts.
@@ -42,13 +42,57 @@ Render the result to the HTML template.
 Publish the website in Localhost.
 
 ## PROGRAM:
+```
+math.html
 
+<html>
+    <head>
+        <title>Churnrate</title>
+    </head>
+    <body bgcolor="light blue">
+        <h2>Durgasri N (26019019)</h2>
+        <form method="POST">
+           {%csrf_token%}
+           <label>Total_Customers</label>
+           <input type="number" name="initialcustomer" value="{{ic}}"><br><br>
+           <label>Customers_Left</label>
+           <input type="number" name="customerlost" value="{{cl}}"><br><br>
+           <input type="submit" value="Get Result"><br><br>
+           <label>Churn_Rate</label>
+           <input type="text" value="{{churnrate}}">
+       </form>
+    </body>
+</html>
+
+views.py 
+
+from django.shortcuts import render
+def churnrate(request):
+    ic = float(request.POST.get('initialcustomer', '0'))
+    cl = float(request.POST.get('customerlost', '0'))
+    churnrate = ic + (ic * cl / 100) if request.method == 'POST' else 0
+    print("initialcustomer =",ic)
+    print("customerlost=",cl)
+    print("total churnrate =",churnrate)
+    return render(request, 'myapp/math.html',{'ic': ic, 'cl': cl, 'churnrate': churnrate})
+
+urls.py 
+
+from django.contrib import admin
+from django.urls import path
+from myapp import views
+
+urlpatterns = [
+    path('',views.churnrate,name='calculate_churnrate')
+]
+
+```
 
 ## OUTPUT - SERVER SIDE:
-
+![alt text](image-1.png)
 
 ## OUTPUT - WEBPAGE:
-
+![alt text](image.png)
 
 ## RESULT:
 The the web page to calculate Churn Rate using server-side scripts is created successfully.

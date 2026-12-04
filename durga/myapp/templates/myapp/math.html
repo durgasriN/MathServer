@@ -1,0 +1,18 @@
+<html>
+    <head>
+        <title>Churnrate</title>
+    </head>
+    <body bgcolor="light blue">
+        <h2>Durgasri N (26019019)</h2>
+        <form method="POST">
+           {%csrf_token%}
+           <label>Total_Customers</label>
+           <input type="number" name="initialcustomer" value="{{ic}}"><br><br>
+           <label>Customers_Left</label>
+           <input type="number" name="customerlost" value="{{cl}}"><br><br>
+           <input type="submit" value="Get Result"><br><br>
+           <label>Churn_Rate</label>
+           <input type="text" value="{{churnrate}}">
+       </form>
+    </body>
+</html>
